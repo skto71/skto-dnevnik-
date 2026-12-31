@@ -1,10 +1,20 @@
 /* СКТО | Дневник конькобежца: service worker.
    ВАЖНО: при выпуске новой версии измените номер VERSION — тогда у пользователей появится «Доступно обновление».
    Service worker НЕ трогает IndexedDB, данные пользователя при обновлении сохраняются. */
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const CACHE = 'skto-diary-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon.ico'];
+  'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/favicon.ico',
+  'protocol/diary-protocol.mjs',
+  'protocol/engine.mjs',
+  'protocol/lap-data.mjs',
+  'protocol/lap-ui.mjs',
+  'protocol/protocol-loader.mjs',
+  'protocol/vendor/FFLATE-LICENSE.txt',
+  'protocol/vendor/PDFJS-LICENSE.txt',
+  'protocol/vendor/fflate.mjs',
+  'protocol/vendor/pdf.min.mjs',
+  'protocol/vendor/pdf.worker.min.mjs'];
 
 self.addEventListener('install', e => {
   // новая версия ждёт подтверждения пользователя (skipWaiting только по сообщению)
